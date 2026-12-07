@@ -44,6 +44,8 @@ class Habilidade {
   @Prop({ default: '' }) nome: string;
   @Prop({ default: '' }) descricao: string;
   @Prop({ default: false }) origem: boolean;
+  @Prop({ default: false }) classe: boolean;
+  @Prop({ required: false }) nivel?: number;
 }
 
 @Schema({ _id: false })
