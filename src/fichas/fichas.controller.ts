@@ -36,11 +36,11 @@ export class FichasController {
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() body: any, @Request() req: any) {
-    return this.fichasService.update(id, body, req.user.sub);
+    return this.fichasService.update(id, body, req.user.sub, req.user.isAdmin);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string, @Request() req: any) {
-    return this.fichasService.remove(id, req.user.sub);
+    return this.fichasService.remove(id, req.user.sub, req.user.isAdmin);
   }
 }

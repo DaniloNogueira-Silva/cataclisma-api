@@ -36,8 +36,8 @@ export class FichasService {
   // ── GET ONE ──────────────────────────────────────────────────────────────
   async findOne(id: string, userId: string, isAdmin = false) {
     const ficha = await this.fichaModel.findById(id).exec();
-    if (!isAdmin) this.assertOwner(ficha, userId);
     if (!ficha) throw new NotFoundException('Ficha not found');
+    if (!isAdmin) this.assertOwner(ficha, userId);
     return ficha.toJSON();
   }
 
@@ -51,21 +51,29 @@ export class FichasService {
   }
 
   // ── UPDATE (PATCH) ───────────────────────────────────────────────────────
-  async update(id: string, data: Partial<Ficha>, userId: string) {
+  async update(
+    id: string,
+    data: Partial<Ficha>,
+    userId: string,
+    isAdmin = false,
+  ) {
     const ficha = await this.fichaModel.findById(id).exec();
-    this.assertOwner(ficha, userId);
+    if (!ficha) throw new NotFoundException('Ficha not found');
+    if (!isAdmin) this.assertOwner(ficha, userId);
 
-    Object.assign(ficha!, data);
-    ficha!.userId = new Types.ObjectId(userId); // garante que não muda o dono
-    await ficha!.save();
-    return ficha!.toJSON();
+    const originalOwner = ficha.userId;
+    Object.assign(ficha, data);
+    ficha.userId = originalOwner; // garante que não muda o dono
+    await ficha.save();
+    return ficha.toJSON();
   }
 
   // ── DELETE ───────────────────────────────────────────────────────────────
-  async remove(id: string, userId: string) {
+  async remove(id: string, userId: string, isAdmin = false) {
     const ficha = await this.fichaModel.findById(id).exec();
-    this.assertOwner(ficha, userId);
-    await ficha!.deleteOne();
+    if (!ficha) throw new NotFoundException('Ficha not found');
+    if (!isAdmin) this.assertOwner(ficha, userId);
+    await ficha.deleteOne();
     return { ok: true };
   }
 
