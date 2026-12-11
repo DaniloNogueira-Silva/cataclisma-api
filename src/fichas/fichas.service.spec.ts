@@ -7,9 +7,11 @@ import { Ficha } from './schemas/ficha.schema';
 
 describe('FichasService - permissões de admin e dono', () => {
   let service: FichasService;
+  const findMock = jest.fn();
   const findByIdMock = jest.fn();
 
   beforeEach(async () => {
+    findMock.mockReset();
     findByIdMock.mockReset();
 
     const moduleRef = await Test.createTestingModule({
@@ -18,6 +20,7 @@ describe('FichasService - permissões de admin e dono', () => {
         {
           provide: getModelToken(Ficha.name),
           useValue: {
+            find: findMock,
             findById: findByIdMock,
           },
         },
@@ -106,5 +109,52 @@ describe('FichasService - permissões de admin e dono', () => {
         true,
       ),
     ).rejects.toThrow(NotFoundException);
+  });
+
+  it('retorna userId, userName e userEmail ao listar todas as fichas como admin', async () => {
+    const adminId = new Types.ObjectId();
+    const playerId = new Types.ObjectId();
+    const fichaId = new Types.ObjectId();
+    const populateMock = jest.fn();
+    const execMock = jest.fn().mockResolvedValue([
+      {
+        _id: fichaId,
+        userId: {
+          _id: playerId,
+          name: 'Jogador Teste',
+          email: 'jogador@teste.com',
+        },
+        nome: 'Allie Voss',
+        nivel: 2,
+        classe: 'Infiltrador',
+        origem: 'Desertor da Legião',
+      },
+    ]);
+
+    const cursor = {
+      select: jest.fn().mockReturnThis(),
+      populate: populateMock.mockReturnThis(),
+      lean: jest.fn().mockReturnThis(),
+      exec: execMock,
+    };
+    findMock.mockReturnValue(cursor);
+
+    const res = await service.findAll(adminId.toString(), true);
+
+    expect(findMock).toHaveBeenCalledWith({});
+    expect(populateMock).toHaveBeenCalledWith('userId', 'name email');
+    expect(res).toEqual([
+      {
+        id: fichaId,
+        userId: playerId.toString(),
+        userName: 'Jogador Teste',
+        userEmail: 'jogador@teste.com',
+        nome: 'Allie Voss',
+        nivel: 2,
+        classe: 'Infiltrador',
+        origem: 'Desertor da Legião',
+        updatedAt: undefined,
+      },
+    ]);
   });
 });

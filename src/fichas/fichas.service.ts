@@ -16,20 +16,51 @@ export class FichasService {
   // ── LIST (resumo) ────────────────────────────────────────────────────────
   async findAll(userId: string, showAll = false) {
     const query = showAll ? {} : { userId: new Types.ObjectId(userId) };
-    return this.fichaModel
+    const cursor = this.fichaModel
       .find(query)
-      .select('nome nivel classe origem updatedAt')
+      .select('userId nome nivel classe origem updatedAt');
+
+    if (showAll) {
+      cursor.populate('userId', 'name email');
+    }
+
+    return cursor
       .lean({ virtuals: false })
       .exec()
       .then((docs) =>
-        docs.map((d) => ({
-          id: d._id,
-          nome: d.nome,
-          nivel: d.nivel,
-          classe: d.classe,
-          origem: d.origem,
-          updatedAt: (d as any).updatedAt,
-        })),
+        docs.map((d) => {
+          const owner: unknown = d.userId;
+          const populated =
+            owner !== null &&
+            typeof owner === 'object' &&
+            '_id' in owner &&
+            (owner as { _id?: Types.ObjectId })._id !== undefined
+              ? (owner as {
+                  _id: Types.ObjectId;
+                  name?: string;
+                  email?: string;
+                })
+              : null;
+          const ownerId = populated
+            ? populated._id.toString()
+            : owner instanceof Types.ObjectId
+              ? owner.toString()
+              : typeof owner === 'string'
+                ? owner
+                : undefined;
+
+          return {
+            id: d._id,
+            userId: ownerId,
+            userName: populated?.name,
+            userEmail: populated?.email,
+            nome: d.nome,
+            nivel: d.nivel,
+            classe: d.classe,
+            origem: d.origem,
+            updatedAt: (d as unknown as { updatedAt?: Date }).updatedAt,
+          };
+        }),
       );
   }
 
