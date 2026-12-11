@@ -21,6 +21,7 @@ class Arma {
   @Prop({ default: '' }) dano: string;
   @Prop({ default: '' }) tipo: string;
   @Prop({ default: '' }) alcance: string;
+  @Prop({ default: '' }) cargas: string;
   @Prop({ default: '' }) especial: string;
 }
 
@@ -29,6 +30,7 @@ class ItemInventario {
   @Prop({ required: true }) id: string;
   @Prop({ default: '' }) descricao: string;
   @Prop({ default: '' }) espaco: string;
+  @Prop({ default: '1' }) quantidade: string;
 }
 
 @Schema({ _id: false })
@@ -36,6 +38,9 @@ class Implante {
   @Prop({ required: true }) id: string;
   @Prop({ default: '' }) descricao: string;
   @Prop({ default: 0 }) cn: number;
+  @Prop({ default: '' }) slot: string;
+  @Prop({ default: 'Civil' }) grau: string;
+  @Prop({ default: false }) condutorNox: boolean;
 }
 
 @Schema({ _id: false })
@@ -45,6 +50,7 @@ class Habilidade {
   @Prop({ default: '' }) descricao: string;
   @Prop({ default: false }) origem: boolean;
   @Prop({ default: false }) classe: boolean;
+  @Prop({ default: false }) via: boolean;
   @Prop({ required: false }) nivel?: number;
 }
 
@@ -53,6 +59,16 @@ class TecnicaNox {
   @Prop({ required: true }) id: string;
   @Prop({ default: 1 }) nivel: number;
   @Prop({ default: '' }) nome: string;
+  @Prop({ default: '' }) descricao: string;
+}
+
+@Schema({ _id: false })
+class Manobra {
+  @Prop({ required: true }) id: string;
+  @Prop({ default: 1 }) grau: number;
+  @Prop({ default: '' }) nome: string;
+  @Prop({ default: '' }) custo: string;
+  @Prop({ default: '' }) acao: string;
   @Prop({ default: '' }) descricao: string;
 }
 
@@ -69,16 +85,26 @@ export class Ficha {
   @Prop({ default: 0 }) xp: number;
   @Prop({ default: '' }) classe: string;
   @Prop({ default: '' }) origem: string;
+  @Prop({ default: 'desperto' }) tipo: string;
+
+  // desperto (Nox)
+  @Prop({ default: '' }) arquetipo: string;
+  @Prop({ default: '' }) atributoMotor: string;
+  @Prop({ default: 0 }) estresseNox: number;
+  @Prop({ default: 0 }) apatia: number;
+
+  // mundano (Vias de Superação)
+  @Prop({ default: '' }) viaSuperacao: string;
 
   // recursos
-  @Prop({ default: 20 }) vida: number;
-  @Prop({ default: 20 }) vidaMax: number;
-  @Prop({ default: 5 }) energia: number;
-  @Prop({ default: 5 }) energiaMax: number;
-  @Prop({ default: 0 }) nox: number;
-  @Prop({ default: 0 }) noxMax: number;
+  @Prop({ default: 21 }) vida: number;
+  @Prop({ default: 21 }) vidaMax: number;
+  @Prop({ default: 6 }) energia: number;
+  @Prop({ default: 6 }) energiaMax: number;
+  @Prop({ default: 11 }) nox: number;
+  @Prop({ default: 11 }) noxMax: number;
   @Prop({ default: 0 }) iniciativa: number;
-  @Prop({ default: 10 }) defesa: number;
+  @Prop({ default: 11 }) defesa: number;
   @Prop({ default: 0 }) rd: number;
 
   @Prop({ type: Atributos, default: () => ({}) })
@@ -93,6 +119,7 @@ export class Ficha {
   @Prop({ type: [Implante], default: [] }) implantes: Implante[];
   @Prop({ type: [Habilidade], default: [] }) habilidades: Habilidade[];
   @Prop({ type: [TecnicaNox], default: [] }) tecnicasNox: TecnicaNox[];
+  @Prop({ type: [Manobra], default: [] }) manobras: Manobra[];
 
   @Prop({ default: '' }) notas: string;
 }
