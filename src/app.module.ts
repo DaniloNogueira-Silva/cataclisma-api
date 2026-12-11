@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { FichasModule } from './fichas/fichas.module';
+import { IniciativasModule } from './iniciativas/iniciativas.module';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { FichasModule } from './fichas/fichas.module';
     AuthModule,
     UsersModule,
     FichasModule,
+    IniciativasModule,
   ],
 })
 export class AppModule {}

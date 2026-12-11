@@ -128,6 +128,10 @@ describe('FichasService - permissões de admin e dono', () => {
         nivel: 2,
         classe: 'Infiltrador',
         origem: 'Desertor da Legião',
+        vida: 22,
+        vidaMax: 32,
+        defesa: 16,
+        rd: 1,
       },
     ]);
 
@@ -153,6 +157,10 @@ describe('FichasService - permissões de admin e dono', () => {
         nivel: 2,
         classe: 'Infiltrador',
         origem: 'Desertor da Legião',
+        vida: 22,
+        vidaMax: 32,
+        defesa: 16,
+        rd: 1,
         updatedAt: undefined,
       },
     ]);
