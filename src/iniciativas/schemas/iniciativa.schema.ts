@@ -10,6 +10,7 @@ export class ParticipanteIniciativa {
     | 'jogador'
     | 'inimigo';
   @Prop({ default: '' }) fichaId: string;
+  @Prop({ default: '' }) monstroId: string;
   @Prop({ default: '' }) nome: string;
   @Prop({ default: 0 }) iniciativa: number;
   @Prop({ default: 10 }) vida: number;
