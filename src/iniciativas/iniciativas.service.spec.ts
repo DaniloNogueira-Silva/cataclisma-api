@@ -43,6 +43,7 @@ describe('IniciativasService', () => {
       tipo: 'inimigo',
       fichaId: '',
       monstroId: '',
+      imagemUrl: '',
       iniciativa: 10,
       vida: 20,
       vidaMax: 20,

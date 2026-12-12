@@ -81,6 +81,7 @@ export class Ficha {
 
   // identidade
   @Prop({ default: '' }) nome: string;
+  @Prop({ default: '' }) imagemUrl: string;
   @Prop({ default: 1 }) nivel: number;
   @Prop({ default: 0 }) xp: number;
   @Prop({ default: '' }) classe: string;

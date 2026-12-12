@@ -18,7 +18,9 @@ export class FichasService {
     const query = showAll ? {} : { userId: new Types.ObjectId(userId) };
     const cursor = this.fichaModel
       .find(query)
-      .select('userId nome nivel classe origem vida vidaMax defesa rd updatedAt');
+      .select(
+        'userId nome imagemUrl nivel classe origem vida vidaMax defesa rd updatedAt',
+      );
 
     if (showAll) {
       cursor.populate('userId', 'name email');
@@ -55,6 +57,7 @@ export class FichasService {
             userName: populated?.name,
             userEmail: populated?.email,
             nome: d.nome,
+            imagemUrl: d.imagemUrl ?? '',
             nivel: d.nivel,
             classe: d.classe,
             origem: d.origem,

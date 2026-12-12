@@ -154,6 +154,7 @@ describe('FichasService - permissões de admin e dono', () => {
         userName: 'Jogador Teste',
         userEmail: 'jogador@teste.com',
         nome: 'Allie Voss',
+        imagemUrl: '',
         nivel: 2,
         classe: 'Infiltrador',
         origem: 'Desertor da Legião',

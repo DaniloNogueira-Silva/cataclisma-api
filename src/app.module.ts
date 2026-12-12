@@ -6,6 +6,7 @@ import { UsersModule } from './users/users.module';
 import { FichasModule } from './fichas/fichas.module';
 import { IniciativasModule } from './iniciativas/iniciativas.module';
 import { MonstrosModule } from './monstros/monstros.module';
+import { UploadsModule } from './uploads/uploads.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { MonstrosModule } from './monstros/monstros.module';
     FichasModule,
     IniciativasModule,
     MonstrosModule,
+    UploadsModule,
   ],
 })
 export class AppModule {}

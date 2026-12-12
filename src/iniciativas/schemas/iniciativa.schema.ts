@@ -11,6 +11,7 @@ export class ParticipanteIniciativa {
     | 'inimigo';
   @Prop({ default: '' }) fichaId: string;
   @Prop({ default: '' }) monstroId: string;
+  @Prop({ default: '' }) imagemUrl: string;
   @Prop({ default: '' }) nome: string;
   @Prop({ default: 0 }) iniciativa: number;
   @Prop({ default: 10 }) vida: number;

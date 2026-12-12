@@ -11,6 +11,9 @@ export class Monstro {
   @Prop({ required: true, trim: true })
   nome: string;
 
+  @Prop({ default: '' })
+  imagemUrl: string;
+
   @Prop({
     default: 'Personalizado',
     enum: ['Prófagos', 'Corporações & Legião', 'Fauna', 'Personalizado'],
