@@ -40,6 +40,8 @@ export class MonstrosService {
 
     const created = await this.monstroModel.create({
       nome,
+      imagemUrl:
+        typeof data.imagemUrl === 'string' ? data.imagemUrl.trim() : '',
       categoria: data.categoria ?? 'Personalizado',
       papel: data.papel?.trim() || 'Bestial',
       valorDesafio: Math.max(1, Number(data.valorDesafio) || 10),
@@ -49,6 +51,7 @@ export class MonstrosService {
       defesa: Math.max(0, Number(data.defesa) || 12),
       rd: data.rd !== undefined ? String(data.rd) : '0',
       pontosNox: Math.max(0, Number(data.pontosNox) || 0),
+      energiaMax: Math.max(0, Number(data.energiaMax) || 0),
       deslocamento: data.deslocamento?.trim() || '9m',
       iniciativaBonus: Number(data.iniciativaBonus) || 0,
       resistencias: data.resistencias?.trim() || '',
@@ -75,6 +78,9 @@ export class MonstrosService {
       }
       doc.nome = trimmed;
     }
+    if (typeof data.imagemUrl === 'string') {
+      doc.imagemUrl = data.imagemUrl.trim();
+    }
     if (data.categoria !== undefined) doc.categoria = data.categoria;
     if (typeof data.papel === 'string') doc.papel = data.papel.trim();
     if (data.valorDesafio !== undefined) {
@@ -92,6 +98,9 @@ export class MonstrosService {
     if (data.rd !== undefined) doc.rd = String(data.rd);
     if (data.pontosNox !== undefined) {
       doc.pontosNox = Math.max(0, Number(data.pontosNox) || 0);
+    }
+    if (data.energiaMax !== undefined) {
+      doc.energiaMax = Math.max(0, Number(data.energiaMax) || 0);
     }
     if (typeof data.deslocamento === 'string') {
       doc.deslocamento = data.deslocamento.trim();

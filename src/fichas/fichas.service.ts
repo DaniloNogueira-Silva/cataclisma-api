@@ -19,7 +19,7 @@ export class FichasService {
     const cursor = this.fichaModel
       .find(query)
       .select(
-        'userId nome imagemUrl nivel classe origem vida vidaMax defesa rd updatedAt',
+        'userId nome imagemUrl nivel classe origem vida vidaMax energia energiaMax nox noxMax defesa rd updatedAt',
       );
 
     if (showAll) {
@@ -63,6 +63,10 @@ export class FichasService {
             origem: d.origem,
             vida: d.vida,
             vidaMax: d.vidaMax,
+            energia: d.energia,
+            energiaMax: d.energiaMax,
+            nox: d.nox,
+            noxMax: d.noxMax,
             defesa: d.defesa,
             rd: d.rd,
             updatedAt: (d as unknown as { updatedAt?: Date }).updatedAt,

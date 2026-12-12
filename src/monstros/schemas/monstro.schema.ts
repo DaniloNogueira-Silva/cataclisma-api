@@ -3,6 +3,19 @@ import { HydratedDocument, Types } from 'mongoose';
 
 export type MonstroDocument = HydratedDocument<Monstro>;
 
+export const CATEGORIAS_MONSTRO = [
+  'Prófagos',
+  'Humanos',
+  'Despertos',
+  'Corporações & Legião',
+  'Aranha Negra',
+  'Cibernéticos & Máquinas',
+  'Fauna',
+  'Personalizado',
+] as const;
+
+export type CategoriaMonstro = (typeof CATEGORIAS_MONSTRO)[number];
+
 @Schema({ timestamps: true })
 export class Monstro {
   @Prop({ type: Types.ObjectId, ref: 'User', required: true, index: true })
@@ -16,9 +29,9 @@ export class Monstro {
 
   @Prop({
     default: 'Personalizado',
-    enum: ['Prófagos', 'Corporações & Legião', 'Fauna', 'Personalizado'],
+    enum: CATEGORIAS_MONSTRO,
   })
-  categoria: 'Prófagos' | 'Corporações & Legião' | 'Fauna' | 'Personalizado';
+  categoria: CategoriaMonstro;
 
   @Prop({ default: 'Bestial' })
   papel: string;
@@ -43,6 +56,9 @@ export class Monstro {
 
   @Prop({ default: 0 })
   pontosNox: number;
+
+  @Prop({ default: 0 })
+  energiaMax: number;
 
   @Prop({ default: '9m' })
   deslocamento: string;

@@ -16,6 +16,10 @@ export class ParticipanteIniciativa {
   @Prop({ default: 0 }) iniciativa: number;
   @Prop({ default: 10 }) vida: number;
   @Prop({ default: 10 }) vidaMax: number;
+  @Prop({ default: 0 }) energia: number;
+  @Prop({ default: 0 }) energiaMax: number;
+  @Prop({ default: 0 }) nox: number;
+  @Prop({ default: 0 }) noxMax: number;
   @Prop({ default: 10 }) defesa: number;
   @Prop({ default: '' }) notas: string;
 }

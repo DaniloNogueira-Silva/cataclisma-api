@@ -67,17 +67,30 @@ describe('MonstrosService', () => {
     const res = (await service.create(
       {
         nome: 'Sentinela Pesado',
-        categoria: 'Corporações & Legião',
+        imagemUrl:
+          'https://exemplo.supabase.co/storage/v1/object/public/cataclisma-media/monstros/a.webp',
+        categoria: 'Humanos',
         valorDesafio: 35,
         vidaMax: 60,
         defesa: 17,
       },
       adminId,
       true,
-    )) as { id: string; nome: string; valorDesafio: number; vidaMax: number };
+    )) as {
+      id: string;
+      nome: string;
+      imagemUrl: string;
+      categoria: string;
+      valorDesafio: number;
+      vidaMax: number;
+    };
 
     expect(res.id).toBe('monstro-1');
     expect(res.nome).toBe('Sentinela Pesado');
+    expect(res.imagemUrl).toBe(
+      'https://exemplo.supabase.co/storage/v1/object/public/cataclisma-media/monstros/a.webp',
+    );
+    expect(res.categoria).toBe('Humanos');
     expect(res.valorDesafio).toBe(35);
     expect(res.vidaMax).toBe(60);
   });
@@ -88,6 +101,7 @@ describe('MonstrosService', () => {
       _id: new Types.ObjectId(),
       createdBy: creatorId,
       nome: 'Velho Nome',
+      imagemUrl: '',
       categoria: 'Personalizado',
       papel: 'Bestial',
       valorDesafio: 20,
@@ -108,12 +122,14 @@ describe('MonstrosService', () => {
       toJSON: jest.fn(function (this: {
         _id: Types.ObjectId;
         nome: string;
+        imagemUrl: string;
         vidaMax: number;
         chefe: boolean;
       }) {
         return {
           id: this._id,
           nome: this.nome,
+          imagemUrl: this.imagemUrl,
           vidaMax: this.vidaMax,
           chefe: this.chefe,
         };
@@ -123,13 +139,19 @@ describe('MonstrosService', () => {
 
     const res = (await service.update(
       doc._id.toString(),
-      { nome: 'Novo Nome', vidaMax: 90, chefe: true },
+      {
+        nome: 'Novo Nome',
+        imagemUrl: 'https://exemplo.supabase.co/monstro.webp',
+        vidaMax: 90,
+        chefe: true,
+      },
       true,
-    )) as { nome: string; vidaMax: number; chefe: boolean };
+    )) as { nome: string; imagemUrl: string; vidaMax: number; chefe: boolean };
 
     expect(doc.save).toHaveBeenCalledTimes(1);
     expect(doc.createdBy).toEqual(creatorId);
     expect(res.nome).toBe('Novo Nome');
+    expect(res.imagemUrl).toBe('https://exemplo.supabase.co/monstro.webp');
     expect(res.vidaMax).toBe(90);
     expect(res.chefe).toBe(true);
   });
